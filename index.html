@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Swine Viral Diseases II — Infographic</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+  body { font-family:'Inter',sans-serif; background:#f6f9fc; padding:24px; }
+  .container { max-width:980px; margin:0 auto; }
+  .card { transition: transform .22s ease, box-shadow .22s ease; cursor: pointer; border-radius:16px; overflow:hidden; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(12,24,40,0.08); }
+  .details { max-height:0; overflow:hidden; transition: max-height .38s ease, visibility .38s ease; }
+  .icon-wrap { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; background: rgba(255,255,255,0.65); }
+  .focus-ring:focus { outline:3px solid rgba(59,130,246,0.12); outline-offset:4px; }
+  .section-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px; }
+  ul.compact { margin:0; padding-left:1.15rem; }
+  .muted { color:#475569; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="text-center mb-8">
+    <h1 class="text-3xl sm:text-4xl font-semibold text-gray-800">Swine Viral Diseases II — Key Facts</h1>
+    <p class="muted mt-2">Concise, evidence-based summaries. Click a header to expand each section.</p>
+  </header>
+
+  <!-- PPV -->
+  <section class="card mb-5 bg-white" tabindex="0" aria-labelledby="ppv-title">
+    <div class="section-header bg-sky-100" role="button" onclick="toggle('ppv')" aria-expanded="false">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="icon-wrap"><i data-lucide="package" class="w-5 h-5 text-sky-700"></i></div>
+        <div>
+          <h2 id="ppv-title" class="text-lg font-semibold text-sky-800">Porcine Parvovirus (PPV)</h2>
+          <div class="muted text-sm">Primary cause of reproductive failure (SMEDI)</div>
+        </div>
+      </div>
+      <i id="icon-ppv" data-lucide="chevrons-down" class="w-6 h-6 text-sky-700"></i>
+    </div>
+
+    <div id="ppv" class="details bg-gray-50 p-5">
+      <ul class="compact text-sm space-y-2 text-gray-700">
+        <li><strong>Agent:</strong> Parvoviridae (Parvovirus) — a single serotype; highly stable in environment.</li>
+        <li><strong>Key syndrome:</strong> SMEDI — stillbirths, mummification, embryonic death, infertility; hallmark = mixed-size litter with mummies and stillborns without overt sow illness.</li>
+        <li><strong>Transmission:</strong> Oronasal; semen is an important source — boars can be prolonged carriers.</li>
+        <li><strong>Diagnosis:</strong> IF on frozen fetal tissues (best), PCR on fetal tissues; serology limited by widespread exposure/vaccination.</li>
+        <li><strong>Control:</strong> Routine gilt vaccination (inactivated/attenuated), management of boar sources, strong hygiene; eradication impractical in endemic herds.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pseudorabies -->
+  <section class="card mb-5 bg-white" tabindex="0" aria-labelledby="pr-title">
+    <div class="section-header bg-amber-100" role="button" onclick="toggle('pr')" aria-expanded="false">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="icon-wrap"><i data-lucide="zap" class="w-5 h-5 text-amber-700"></i></div>
+        <div>
+          <h2 id="pr-title" class="text-lg font-semibold text-amber-800">Suid Herpesvirus 1 — Pseudorabies (Aujeszky’s)</h2>
+          <div class="muted text-sm">Reportable; eradicated in commercial US swine — severe in piglets</div>
+        </div>
+      </div>
+      <i id="icon-pr" data-lucide="chevrons-down" class="w-6 h-6 text-amber-700"></i>
+    </div>
+
+    <div id="pr" class="details bg-gray-50 p-5">
+      <ul class="compact text-sm space-y-2 text-gray-700">
+        <li><strong>Agent:</strong> Herpesviridae, genus Varicellovirus.</li>
+        <li><strong>Clinical pattern:</strong> Age-dependent — piglets (<7d): near-100% mortality with severe neurologic signs; weaned pigs: respiratory disease; adults: reproductive losses and reduced performance.</li>
+        <li><strong>Pathogenesis:</strong> Neural spread via cranial nerves; meningoencephalitis, ganglioneuritis, and systemic lesions possible.</li>
+        <li><strong>Diagnosis:</strong> IHC/IF/PCR/virus isolation; suspicion when reproductive failure coincides with CNS disease in young pigs.</li>
+        <li><strong>Control:</strong> Integrated farrow-to-finish management, removal or vaccination in enzootic areas (marker vaccines available), strict biosecurity and elimination in eradication programmes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CSF -->
+  <section class="card mb-5 bg-white" tabindex="0" aria-labelledby="csf-title">
+    <div class="section-header bg-teal-100" role="button" onclick="toggle('csf')" aria-expanded="false">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="icon-wrap"><i data-lucide="alert-triangle" class="w-5 h-5 text-teal-700"></i></div>
+        <div>
+          <h2 id="csf-title" class="text-lg font-semibold text-teal-800">Classical Swine Fever (CSF / Hog Cholera)</h2>
+          <div class="muted text-sm">Highly contagious pestivirus — reportable; severe economic impact</div>
+        </div>
+      </div>
+      <i id="icon-csf" data-lucide="chevrons-down" class="w-6 h-6 text-teal-700"></i>
+    </div>
+
+    <div id="csf" class="details bg-gray-50 p-5">
+      <ul class="compact text-sm space-y-2 text-gray-700">
+        <li><strong>Agent:</strong> Flaviviridae (Pestivirus), related to BVDV.</li>
+        <li><strong>Clinical forms:</strong> Acute (high fever, hemorrhage), chronic, subclinical — reproductive failure and congenital signs possible.</li>
+        <li><strong>Pathology:</strong> Widespread petechiae/ecchymoses; non-suppurative encephalitis with vascular cuffing; lymphoid depletion.</li>
+        <li><strong>Diagnosis:</strong> Laboratory confirmation required (cell culture, PCR, IF, ELISA for antigen); must be differentiated rapidly from African Swine Fever.</li>
+        <li><strong>Control:</strong> In CSF-free countries — stamping out, movement controls, quarantine (vaccination often restricted); in endemic areas — systematic vaccination and strict biosecurity.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-6 bg-white p-5 rounded-xl shadow muted">
+    <h3 class="text-sm font-semibold">Control pillars</h3>
+    <ul class="compact text-sm mt-2 text-gray-700">
+      <li>Accurate laboratory diagnosis (PCR/IF/ELISA/virus isolation) and immediate notification for reportable diseases.</li>
+      <li>Strict biosecurity, control of semen sources, neonatal management (remove/feed clean colostrum where relevant).</li>
+      <li>Vaccination where appropriate (PPV, PRV in endemic areas), and rapid stamping-out/containment for CSF/vesicular or exotic notifiable outbreaks.</li>
+    </ul>
+  </footer>
+
+</div>
+
+<script>
+  lucide.createIcons();
+
+  function toggle(id){
+    const el = document.getElementById(id);
+    const icon = document.getElementById('icon-'+id);
+    if (!el) return;
+    const open = el.style.maxHeight && el.style.maxHeight !== '0px';
+    if (open) {
+      el.style.maxHeight = null;
+      el.classList.remove('visible');
+      if (icon) icon.style.transform = 'rotate(0deg)';
+      el.style.visibility = 'hidden';
+    } else {
+      el.style.maxHeight = el.scrollHeight + 'px';
+      el.classList.add('visible');
+      if (icon) icon.style.transform = 'rotate(180deg)';
+      el.style.visibility = 'visible';
+    }
+  }
+
+  // keyboard support
+  document.querySelectorAll('[role="button"]').forEach(btn=>{
+    btn.addEventListener('keydown', e=>{
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
